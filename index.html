@@ -1,0 +1,54 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Singularity • Black Hole Simulator</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/three.min.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-label="Black hole simulation. Use arrow keys to orbit and plus or minus to zoom." tabindex="0"></canvas>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 54 54" aria-hidden="true"><g transform="rotate(-33 27 27)">
+      <circle cx="27" cy="27" r="16" stroke="var(--accent)" stroke-width="2.8"/>
+      <path d="M12 21C-14 26 8 35 30 34C51 33 64 25 42 22C61 27 41 30 25 30C10 30 -3 27 12 21" stroke="none" fill="currentColor"/>
+      <circle cx="27" cy="27" r="12.5" stroke-width=".8" opacity=".65"/>
+    </g></svg>
+    <div><h1>SINGULARITY</h1><small>BLACK HOLE SIMULATOR</small></div>
+  </div>
+  <div class="tools">
+    <button class="glass square" id="home" title="Reset camera (R)" aria-label="Reset camera"><svg viewBox="0 0 24 24"><path d="M8 3H5Q3 3 3 5V8M16 3h3q2 0 2 2v3M21 16v3q0 2-2 2h-3M8 21H5q-2 0-2-2v-3"/><circle cx="12" cy="12" r="4"/></svg></button>
+    <button class="glass square" id="full" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg></button>
+  </div>
+</header>
+<aside class="glass">
+  <button id="fold" aria-expanded="true" aria-controls="settings">
+    <svg viewBox="0 0 24 24"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg>
+    Simulation
+    <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+  <div id="settings">
+    <label>Gravity <output for="gravity"></output><input type="range" id="gravity" min=".1" max="2.5" step=".05" value="1"></label>
+    <label>Particle speed <output for="speed"></output><input type="range" id="speed" min="0" max="3" step=".05" value="1"></label>
+    <label>Black hole size <output for="size"></output><input type="range" id="size" min=".5" max="1.75" step=".05" value="1"></label>
+    <div class="themes">Color theme <span id="themeName"></span><div id="colors"></div></div>
+    <button id="reset"><svg viewBox="0 0 24 24"><path d="M3.5 10a8.5 8.5 0 1 1 1 7M3.5 4v6h6"/></svg>Reset defaults</button>
+  </div>
+</aside>
+<footer>
+  <div class="playback">
+    <button id="pause" class="glass" title="Pause (Space)" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="round" d="M8 5v14M16 5v14"/></svg></button>
+    <div><div id="status">LIVE</div><time>00:00:00</time></div>
+  </div>
+  <div class="guide">
+    <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>Drag to orbit<i></i>
+    <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Scroll to zoom
+  </div>
+</footer>
+<p id="error" hidden>WebGL 2 is unavailable. Enable hardware acceleration in your browser and reload.</p>
+</body>
+</html>
